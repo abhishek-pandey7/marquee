@@ -15,6 +15,7 @@
   --d-muted: #a3a9b7;
   --d-accent: #f2c66d;
   --d-onAccent: #14161c;
+  --d-danger: #ff9b8f;
 
   --l-surface: #f5f6f8;
   --l-raised: #eaecf0;
@@ -23,6 +24,7 @@
   --l-muted: #525a69;
   --l-accent: #8a5a00;
   --l-onAccent: #f5f6f8;
+  --l-danger: #b3261e;
 
   --nav-h: 4rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -38,6 +40,7 @@
   --muted: var(--d-muted);
   --accent: var(--d-accent);
   --on-accent: var(--d-onAccent);
+  --danger: var(--d-danger);
   color-scheme: dark;
 }
 
@@ -50,6 +53,7 @@
     --muted: var(--l-muted);
     --accent: var(--l-accent);
     --on-accent: var(--l-onAccent);
+    --danger: var(--l-danger);
     color-scheme: light;
   }
 }
@@ -62,6 +66,7 @@
   --muted: var(--l-muted);
   --accent: var(--l-accent);
   --on-accent: var(--l-onAccent);
+  --danger: var(--l-danger);
   color-scheme: light;
 }
 
@@ -73,6 +78,7 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
 
   --font-sans: var(--font-sofia), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sofia-xc), var(--font-sofia), ui-sans-serif, sans-serif;

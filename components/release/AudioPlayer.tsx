@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { PEAK_BARS, peaksFromAudio } from "@/lib/peaks";
 import { ArrowUp, Pause, Play, Warning } from "@phosphor-icons/react/ssr";
 import { clock } from "@/lib/format";
 import { Art } from "./Art";
 
-const BARS = 160;
+const BARS = PEAK_BARS;
 
 type Props = {
   src: string;
@@ -17,18 +18,6 @@ type Props = {
   /** Seconds, from the release file; shown until the browser reads the real length. */
   durationHint?: number;
 };
-
-function computePeaks(data: Float32Array, bars: number): number[] {
-  const size = Math.max(1, Math.floor(data.length / bars));
-  const out: number[] = [];
-  for (let i = 0; i < bars; i++) {
-    let sum = 0;
-    for (let j = i * size; j < Math.min(data.length, (i + 1) * size); j++) sum += data[j] * data[j];
-    out.push(Math.sqrt(sum / size));
-  }
-  const max = Math.max(...out, 1e-6);
-  return out.map((v) => v / max);
-}
 
 const sameOrigin = (src: string) =>
   src.startsWith("/") || src.startsWith("blob:") || (typeof window !== "undefined" && src.startsWith(window.location.origin));
@@ -73,10 +62,8 @@ export function AudioPlayer({ src, peaks: givenPeaks, title, artist, cover, dura
     (async () => {
       try {
         const res = await fetch(src, { signal: ctrl.signal });
-        const buffer = await res.arrayBuffer();
-        const ctx = new OfflineAudioContext(1, 1, 44100);
-        const audio = await ctx.decodeAudioData(buffer);
-        if (!ctrl.signal.aborted) setDecoded(computePeaks(audio.getChannelData(0), BARS));
+        const peaks = await peaksFromAudio(await res.arrayBuffer(), BARS);
+        if (!ctrl.signal.aborted) setDecoded(peaks);
       } catch {
         /* the bars stay as skeletons; playback still works */
       }

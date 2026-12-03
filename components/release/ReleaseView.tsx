@@ -17,11 +17,16 @@ import { UpcomingGate } from "./UpcomingGate";
 type Props = {
   release: Release;
   palette: Palette;
-  /** "preview" renders inside the studio builder: no site chrome links out of it. */
-  context?: "page" | "preview";
+  /**
+   * "page": a published release. "preview": a shared preview link, no site links.
+   * "frame": inside the studio's live preview, where sharing makes no sense.
+   */
+  context?: Context;
   /** Forces a scheme in previews; pages follow the visitor's system setting. */
   scheme?: "dark" | "light";
 };
+
+type Context = "page" | "preview" | "frame";
 
 const nbsp = (s: string) => s.replace(/ /g, " ");
 
@@ -63,7 +68,7 @@ function Ambient({ src }: { src: string }) {
   );
 }
 
-function Header({ release, context }: { release: Release; context: "page" | "preview" }) {
+function Header({ release, context }: { release: Release; context: Context }) {
   return (
     <header className="dimmable relative z-20">
       <nav className="mx-auto flex h-[var(--nav-h)] max-w-[1400px] items-center justify-between gap-4 px-4 md:px-8" aria-label="Site">
@@ -80,7 +85,12 @@ function Header({ release, context }: { release: Release; context: "page" | "pre
               All releases
             </Link>
           ) : null}
-          <ShareButton title={`${release.title} by ${release.artist}`} text={release.tagline ?? `${release.title}, ${typeLabel(release.type).toLowerCase()} by ${release.artist}`} />
+          {context !== "frame" ? (
+            <ShareButton
+              title={`${release.title} by ${release.artist}`}
+              text={release.tagline ?? `${release.title}, ${typeLabel(release.type).toLowerCase()} by ${release.artist}`}
+            />
+          ) : null}
         </div>
       </nav>
     </header>
@@ -354,7 +364,7 @@ function Credits({ release }: { release: Release }) {
   );
 }
 
-function Footer({ release, context }: { release: Release; context: "page" | "preview" }) {
+function Footer({ release, context }: { release: Release; context: Context }) {
   return (
     <footer className="dimmable border-t border-line py-10">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-6 px-4 text-sm text-muted md:flex-row md:items-end md:justify-between md:px-8">

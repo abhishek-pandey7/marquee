@@ -91,6 +91,17 @@ export function contrast(a: LCH, b: LCH): number {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
+/** WCAG contrast ratio between two #rrggbb colors. */
+export function contrastHex(a: string, b: string): number {
+  const lum = (h: string) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => toLinear(parseInt(h.slice(i, i + 2), 16) / 255));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const la = lum(a);
+  const lb = lum(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
 /** Walk lightness in one direction until the pair clears the target ratio. */
 function untilContrast(color: LCH, against: LCH, target: number, direction: 1 | -1): LCH {
   let next = { ...color };
