@@ -1,26 +1,285 @@
 @import "tailwindcss";
 
+/*
+ * Marquee tokens.
+ * Every color on a release page comes from its own cover (lib/palette.ts):
+ * the page root receives --d-* (dark) and --l-* (light) values inline and
+ * the scheme below picks one set. Pages without a cover use the house set.
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --d-surface: #14161c;
+  --d-raised: #1c1f27;
+  --d-line: #323743;
+  --d-ink: #eef0f4;
+  --d-muted: #a3a9b7;
+  --d-accent: #f2c66d;
+  --d-onAccent: #14161c;
+
+  --l-surface: #f5f6f8;
+  --l-raised: #eaecf0;
+  --l-line: #d3d7df;
+  --l-ink: #15181f;
+  --l-muted: #525a69;
+  --l-accent: #8a5a00;
+  --l-onAccent: #f5f6f8;
+
+  --nav-h: 4rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --level: 0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* The scheme switch. `.theme-root` sits on <html> and on every preview frame. */
+.theme-root {
+  --surface: var(--d-surface);
+  --raised: var(--d-raised);
+  --line: var(--d-line);
+  --ink: var(--d-ink);
+  --muted: var(--d-muted);
+  --accent: var(--d-accent);
+  --on-accent: var(--d-onAccent);
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-color-scheme: light) {
+  .theme-root:not([data-scheme="dark"]) {
+    --surface: var(--l-surface);
+    --raised: var(--l-raised);
+    --line: var(--l-line);
+    --ink: var(--l-ink);
+    --muted: var(--l-muted);
+    --accent: var(--l-accent);
+    --on-accent: var(--l-onAccent);
+    color-scheme: light;
   }
 }
 
+.theme-root[data-scheme="light"] {
+  --surface: var(--l-surface);
+  --raised: var(--l-raised);
+  --line: var(--l-line);
+  --ink: var(--l-ink);
+  --muted: var(--l-muted);
+  --accent: var(--l-accent);
+  --on-accent: var(--l-onAccent);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: var(--font-sofia), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sofia-xc), var(--font-sofia), ui-sans-serif, sans-serif;
+
+  --ease-out: var(--ease-out);
+}
+
+/* ---------- base ---------- */
+
+html {
+  background: var(--surface);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--line) var(--surface);
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-feature-settings: "kern", "liga";
+  caret-color: var(--accent);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Display type: the poster voice. */
+.type-display {
+  font-family: var(--font-display);
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.86;
+  text-wrap: balance;
+}
+
+/* The billing block: tiny roles, tall names, all caps, justified like a one-sheet. */
+.billing {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+}
+.billing .role {
+  font-size: 0.62em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.billing .name {
+  font-weight: 600;
+}
+
+/* ---------- film grain: fixed, non-scrolling, never intercepts input ---------- */
+
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ---------- ambient backdrop: the cover, heavily blurred, breathing slowly ---------- */
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+}
+.ambient .drift {
+  position: absolute;
+  inset: -12%;
+}
+.ambient img {
+  object-fit: cover;
+  filter: blur(72px) saturate(1.35);
+  opacity: calc(0.42 + var(--level) * 0.25);
+  transform: scale(calc(1.08 + var(--level) * 0.06));
+  transition: opacity 0.6s var(--ease-out);
+}
+@media (prefers-color-scheme: light) {
+  .theme-root:not([data-scheme="dark"]) .ambient img {
+    opacity: calc(0.28 + var(--level) * 0.2);
+    filter: blur(80px) saturate(1.2);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ambient .drift {
+    animation: drift 38s ease-in-out infinite alternate;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) rotate(-1.5deg);
+  }
+  to {
+    transform: translate3d(2%, 1.5%, 0) rotate(1.5deg);
+  }
+}
+
+/* ---------- lights down: a trailer is playing ---------- */
+
+.dimmable {
+  transition: opacity 0.9s var(--ease-out), filter 0.9s var(--ease-out);
+}
+html[data-theater="on"] .dimmable {
+  opacity: 0.12;
+  filter: saturate(0.4);
+}
+html[data-theater="on"] .ambient img {
+  opacity: 0.12;
+}
+
+/* ---------- entrance: one orchestrated moment on load ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 1s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    filter: blur(6px);
+  }
+}
+
+/* ---------- end credits crawl ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .crawl {
+    animation: crawl var(--crawl-duration, 40s) linear forwards;
+  }
+  .crawl-stage:hover .crawl,
+  .crawl-stage:focus-within .crawl,
+  .crawl-stage[data-paused="true"] .crawl {
+    animation-play-state: paused;
+  }
+}
+@keyframes crawl {
+  from {
+    transform: translate3d(0, 100dvh, 0);
+  }
+  to {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+dialog.credit-roll {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+dialog.credit-roll::backdrop {
+  background: color-mix(in oklab, var(--surface) 70%, black);
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.credit-roll[open] {
+    animation: fade 0.6s var(--ease-out);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Hide scrollbars on the stills strip but keep it scrollable and keyboard reachable. */
+.strip {
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar {
+  display: none;
 }
