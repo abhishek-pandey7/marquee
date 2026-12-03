@@ -2,7 +2,7 @@
 
 Release pages for songs and short films. Each release is one JSON file, or one form in the built-in studio. Marquee turns it into a page that takes its colors from the cover art, plays the track or the trailer, bills the credits like a film poster, and unfurls with its own share card when the link gets posted.
 
-**Live:** _deploy link goes here_
+**Live:** https://marquee-sepia.vercel.app · try [a film](https://marquee-sepia.vercel.app/spring), [a song](https://marquee-sepia.vercel.app/equatorial-complex) and [the studio](https://marquee-sepia.vercel.app/studio)
 
 ![The catalog: four releases, each tile wearing colors taken from its own artwork](docs/home.webp)
 
