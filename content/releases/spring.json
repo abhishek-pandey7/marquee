@@ -1,0 +1,143 @@
+{
+  "slug": "spring",
+  "type": "film",
+  "title": "Spring",
+  "artist": "Blender Studio",
+  "releaseDate": "2019-04-04",
+  "duration": "7:44",
+  "genre": "Animated short",
+  "tagline": "A shepherd girl and her dog face ancient spirits to keep the cycle of life turning.",
+  "about": "Spring is the story of a shepherd girl and her dog, who face ancient spirits in order to continue the cycle of life.\n\nWritten and directed by Andy Goralczyk, it is inspired by his childhood in the mountains of Germany. The team made it on the development version of Blender 2.80, before the software had even reached beta. No dialogue, 5.1 sound.",
+  "cover": "/releases/spring/cover.webp",
+  "keyArt": "/releases/spring/key.webp",
+  "media": {
+    "url": "https://www.youtube.com/watch?v=WhWc3b3KhnY",
+    "label": "Watch the film"
+  },
+  "links": [
+    {
+      "url": "https://www.youtube.com/watch?v=WhWc3b3KhnY"
+    },
+    {
+      "url": "https://studio.blender.org/films/spring/"
+    },
+    {
+      "url": "https://letterboxd.com/film/spring-2019/"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Spring_(2019_film)"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Directed by",
+      "names": [
+        "Andy Goralczyk"
+      ]
+    },
+    {
+      "role": "Produced by",
+      "names": [
+        "Francesco Siddi"
+      ]
+    },
+    {
+      "role": "Executive Producer",
+      "names": [
+        "Ton Roosendaal"
+      ]
+    },
+    {
+      "role": "Music by",
+      "names": [
+        "Torin Borrowdale"
+      ]
+    },
+    {
+      "role": "Sound",
+      "names": [
+        "Sander Houtman"
+      ]
+    },
+    {
+      "role": "Concept Art",
+      "names": [
+        "David Revoy"
+      ]
+    },
+    {
+      "role": "Animation Director",
+      "names": [
+        "Hjalti Hjálmarsson"
+      ]
+    },
+    {
+      "role": "Modeling & Shading",
+      "names": [
+        "Julien Kaspar"
+      ]
+    },
+    {
+      "role": "Animation",
+      "names": [
+        "Ignacio Conesa",
+        "Nathan Dillow",
+        "Pablo Fournier Herrera"
+      ]
+    },
+    {
+      "role": "Rigging",
+      "names": [
+        "Juan Pablo Bouza"
+      ]
+    },
+    {
+      "role": "Lighting & Effects",
+      "names": [
+        "Pablo Vazquez",
+        "Sam Van Hulle"
+      ]
+    },
+    {
+      "role": "Software & Pipeline",
+      "names": [
+        "Brecht Van Lommel",
+        "Jacques Lucke",
+        "Jeroen Bakker",
+        "Sergey Sharybin",
+        "Sybren Stüvel",
+        "Tobias Johansson"
+      ]
+    },
+    {
+      "role": "Rendering",
+      "names": [
+        "IT4Innovations, VSB Technical University of Ostrava"
+      ]
+    }
+  ],
+  "stills": [
+    {
+      "src": "/releases/spring/still-1.webp",
+      "alt": "The shepherd girl holds her carved staff in a dark forest"
+    },
+    {
+      "src": "/releases/spring/still-2.webp",
+      "alt": "A giant moss-covered spirit looms over the girl in a blue forest"
+    },
+    {
+      "src": "/releases/spring/still-3.webp",
+      "alt": "The shaggy black dog stands in falling snow"
+    }
+  ],
+  "tools": [
+    "Blender",
+    "GIMP",
+    "Krita"
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "© Blender Foundation, cloud.blender.org/spring"
+  }
+}

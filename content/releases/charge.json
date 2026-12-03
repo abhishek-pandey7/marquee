@@ -1,0 +1,197 @@
+{
+  "slug": "charge",
+  "type": "film",
+  "title": "Charge",
+  "artist": "Blender Studio",
+  "releaseDate": "2022-12-15",
+  "duration": "4:23",
+  "genre": "Action short",
+  "tagline": "A high-impact action short in the language of game cinematics and real-time demos.",
+  "about": "Blender Studio's 14th open movie is a high-visual-impact, action-packed animation inspired by game cinematics and real-time demos.\n\nThe goal was to push the team, and Blender itself, toward realism in an interactive PBR workflow.",
+  "cover": "/releases/charge/cover.webp",
+  "keyArt": "/releases/charge/key.webp",
+  "media": {
+    "url": "https://www.youtube.com/watch?v=UXqq0ZvbOnk",
+    "label": "Watch the film"
+  },
+  "links": [
+    {
+      "url": "https://www.youtube.com/watch?v=UXqq0ZvbOnk"
+    },
+    {
+      "url": "https://studio.blender.org/films/charge/"
+    },
+    {
+      "url": "https://letterboxd.com/film/charge-2022/"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Written and directed by",
+      "names": [
+        "Hjalti Hjálmarsson"
+      ]
+    },
+    {
+      "role": "Art Director",
+      "names": [
+        "Andy Goralczyk"
+      ]
+    },
+    {
+      "role": "Lead Animator",
+      "names": [
+        "Rik Schutte"
+      ]
+    },
+    {
+      "role": "Producer",
+      "names": [
+        "Francesco Siddi"
+      ]
+    },
+    {
+      "role": "Executive Producer",
+      "names": [
+        "Ton Roosendaal"
+      ]
+    },
+    {
+      "role": "Music by",
+      "names": [
+        "Torin Borrowdale"
+      ]
+    },
+    {
+      "role": "Sound Design",
+      "names": [
+        "Sander Houtman"
+      ]
+    },
+    {
+      "role": "Sound Effects Editor",
+      "names": [
+        "Cristo Pruppers"
+      ]
+    },
+    {
+      "role": "Foley Artist",
+      "names": [
+        "Ian Yeromenko"
+      ]
+    },
+    {
+      "role": "Foley Mixer",
+      "names": [
+        "Pavlo Nivievskyi"
+      ]
+    },
+    {
+      "role": "Foley Editor",
+      "names": [
+        "Dmytro Kniazhechenko"
+      ]
+    },
+    {
+      "role": "Modeling, Lighting & FX",
+      "names": [
+        "Andy Goralczyk"
+      ]
+    },
+    {
+      "role": "Modeling",
+      "names": [
+        "Beau Gerbrands"
+      ]
+    },
+    {
+      "role": "Rigging",
+      "names": [
+        "Demeter Dzadik"
+      ]
+    },
+    {
+      "role": "Layout, Cinematography and Animation",
+      "names": [
+        "Hjalti Hjálmarsson"
+      ]
+    },
+    {
+      "role": "Character Art",
+      "names": [
+        "Julien Kaspar"
+      ]
+    },
+    {
+      "role": "Animation",
+      "names": [
+        "Pablo Fournier",
+        "Rik Schutte"
+      ]
+    },
+    {
+      "role": "Shading and FX",
+      "names": [
+        "Simon Thommes"
+      ]
+    },
+    {
+      "role": "Software & Pipeline",
+      "names": [
+        "Brecht Van Lommel",
+        "Sergey Sharybin",
+        "Campbell Barton",
+        "Dalai Felinto",
+        "Julian Eisel",
+        "Jacques Lucke",
+        "Hans Goudey",
+        "Clément Foucault",
+        "Bastien Montagne",
+        "Sybren Stüvel",
+        "Jeroen Bakker",
+        "Sebastian Parborg"
+      ]
+    },
+    {
+      "role": "Blender Staff",
+      "names": [
+        "Anja Vugts-Verstappen",
+        "Pablo Vazquez",
+        "Anna Sirota",
+        "Arnd Marijnissen",
+        "Danny McGrath"
+      ]
+    },
+    {
+      "role": "Special Thanks",
+      "names": [
+        "Snorri Styrkársson",
+        "Styrkár Snorrason",
+        "Carlos Baena",
+        "Poly Haven"
+      ]
+    }
+  ],
+  "stills": [
+    {
+      "src": "/releases/charge/still-1.webp",
+      "alt": "A lone figure walks toward a hut beneath a vast factory in the fog"
+    },
+    {
+      "src": "/releases/charge/still-2.webp",
+      "alt": "Close-up of the old man's face lit by sparks"
+    },
+    {
+      "src": "/releases/charge/still-3.webp",
+      "alt": "The old man with a mechanical arm steps out of a dark hangar"
+    }
+  ],
+  "tools": [
+    "Blender"
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "© Blender Foundation, studio.blender.org"
+  }
+}

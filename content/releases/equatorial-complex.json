@@ -1,0 +1,59 @@
+{
+  "slug": "equatorial-complex",
+  "type": "song",
+  "title": "Equatorial Complex",
+  "artist": "Kevin MacLeod",
+  "releaseDate": "2023-12-23",
+  "duration": "4:00",
+  "genre": "Synthwave, ambient",
+  "tagline": "Warm synth haze for a sun-drenched afternoon that never quite ends.",
+  "about": "A slow, bright piece built from synths and a wordless vocal pad. It sits somewhere between a hidden garden and a far-off city, and it never hurries to choose.",
+  "cover": "/releases/equatorial-complex/cover.webp",
+  "media": {
+    "url": "/releases/equatorial-complex/track.mp3",
+    "peaks": [0.076,0.272,0.669,0.838,0.87,0.879,0.966,0.96,0.875,0.872,0.805,0.841,0.824,1,0.901,0.805,0.726,0.726,0.856,0.933,0.836,0.719,0.846,0.781,0.679,0.887,0.838,0.854,0.916,0.872,0.776,0.887,0.803,0.729,0.749,0.701,0.782,0.85,0.761,0.746,0.731,0.712,0.776,0.9,0.794,0.707,0.733,0.758,0.712,0.87,0.831,0.786,0.768,0.726,0.72,0.931,0.767,0.77,0.727,0.665,0.768,0.799,0.792,0.739,0.698,0.678,0.485,0.281,0.381,0.321,0.247,0.366,0.226,0.295,0.296,0.191,0.141,0.457,0.705,0.697,0.717,0.818,0.907,0.758,0.738,0.729,0.788,0.75,0.809,0.728,0.75,0.697,0.768,0.781,0.989,0.803,0.774,0.698,0.782,0.844,0.876,0.754,0.749,0.762,0.702,0.807,0.881,0.836,0.807,0.81,0.841,0.87,0.783,0.376,0.204,0.114,0.06,0.028,0.005,0.003,0.002,0.001,0.001,0.11,0.1,0.097,0.126,0.117,0.107,0.127,0.127,0.124,0.108,0.121,0.139,0.136,0.122,0.115,0.135,0.121,0.107,0.131,0.127,0.127,0.103,0.121,0.12,0.119,0.107,0.131,0.125,0.107,0.08,0.056,0.029,0.007,0.002,0.001,0.001,0]
+  },
+  "links": [
+    {
+      "url": "https://music.apple.com/us/album/equatorial-complex/1719227231?i=1719227232"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=IXVLVUI7PQE"
+    },
+    {
+      "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300008",
+      "label": "incompetech"
+    }
+  ],
+  "credits": [
+    {
+      "role": "Written, performed and produced by",
+      "names": [
+        "Kevin MacLeod"
+      ]
+    },
+    {
+      "role": "Instruments",
+      "names": [
+        "Synths",
+        "Vocal pad"
+      ]
+    },
+    {
+      "role": "Cover photograph",
+      "names": [
+        "Anton Sulsky"
+      ]
+    }
+  ],
+  "isrc": "USUAN2300008",
+  "coverCredit": {
+    "name": "Anton Sulsky",
+    "url": "https://unsplash.com/photos/fj0tFloTPGQ"
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "\"Equatorial Complex\" Kevin MacLeod (incompetech.com)"
+  }
+}
