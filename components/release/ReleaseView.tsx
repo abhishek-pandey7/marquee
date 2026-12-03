@@ -102,7 +102,7 @@ function MetaLine({ release }: { release: Release }) {
   const parts = [release.genre ?? typeLabel(release.type), release.duration];
   return (
     <p className="text-muted">
-      {parts.filter(Boolean).join(", ")}
+      <span className="whitespace-nowrap">{parts.filter(Boolean).join(", ")}</span>
       <span className="mx-2" aria-hidden>
         /
       </span>
