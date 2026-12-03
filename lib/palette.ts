@@ -102,6 +102,12 @@ export function contrastHex(a: string, b: string): number {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
+/**
+ * Muted text and the accent aim past AA's 4.5:1: the blurred artwork glowing
+ * behind the hero lifts the real background, and this is the headroom for it.
+ */
+const TEXT_TARGET = 5.4;
+
 /** Walk lightness in one direction until the pair clears the target ratio. */
 function untilContrast(color: LCH, against: LCH, target: number, direction: 1 | -1): LCH {
   let next = { ...color };
@@ -213,8 +219,8 @@ export function paletteFromPixels(pixels: ArrayLike<number>, channels = 4): Pale
   const dRaised: LCH = { l: 0.25, c: tint * 1.1, h: hue };
   const dLine: LCH = { l: 0.36, c: tint, h: hue };
   const dInk: LCH = untilContrast({ l: 0.95, c: 0.014, h: hue }, dSurface, 12, 1);
-  const dMuted: LCH = untilContrast({ l: 0.74, c: Math.min(0.04, tint * 1.4), h: hue }, dRaised, 4.6, 1);
-  const dAccent: LCH = untilContrast({ l: 0.76, c: clamp(accentChroma * 1.15, 0.08, 0.19), h: accentHue }, dRaised, 4.6, 1);
+  const dMuted: LCH = untilContrast({ l: 0.74, c: Math.min(0.04, tint * 1.4), h: hue }, dRaised, TEXT_TARGET, 1);
+  const dAccent: LCH = untilContrast({ l: 0.76, c: clamp(accentChroma * 1.15, 0.08, 0.19), h: accentHue }, dRaised, TEXT_TARGET, 1);
   const dOnAccent: LCH = contrast(dSurface, dAccent) >= 4.6 ? dSurface : untilContrast({ ...dSurface }, dAccent, 4.6, -1);
 
   // ----- light: the daylight press kit -----
@@ -222,8 +228,8 @@ export function paletteFromPixels(pixels: ArrayLike<number>, channels = 4): Pale
   const lRaised: LCH = { l: 0.93, c: Math.min(0.03, tint * 0.8), h: hue };
   const lLine: LCH = { l: 0.85, c: Math.min(0.03, tint), h: hue };
   const lInk: LCH = untilContrast({ l: 0.22, c: Math.min(0.04, tint * 1.2), h: hue }, lSurface, 12, -1);
-  const lMuted: LCH = untilContrast({ l: 0.46, c: Math.min(0.05, tint * 1.4), h: hue }, lRaised, 4.6, -1);
-  const lAccent: LCH = untilContrast({ l: 0.52, c: clamp(accentChroma * 1.1, 0.08, 0.17), h: accentHue }, lRaised, 4.6, -1);
+  const lMuted: LCH = untilContrast({ l: 0.46, c: Math.min(0.05, tint * 1.4), h: hue }, lRaised, TEXT_TARGET, -1);
+  const lAccent: LCH = untilContrast({ l: 0.52, c: clamp(accentChroma * 1.1, 0.08, 0.17), h: accentHue }, lRaised, TEXT_TARGET, -1);
   const lOnAccent: LCH = contrast(lSurface, lAccent) >= 4.6 ? lSurface : { l: 0.99, c: 0, h: hue };
 
   return {
