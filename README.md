@@ -122,7 +122,7 @@ Decisions worth knowing:
 - **Time is decided in the browser.** Countdown, "Out now" and "Released" are worked out on the visitor's clock, so a page built a week early still flips on the day.
 - **No backend.** Pages are static, drafts live in the browser, and a preview link carries the whole release in its URL.
 
-**Checked with:** `next build`, ESLint and TypeScript. Headless Chrome screenshots at 1440 px and 390 px in both color schemes. A scripted browser pass covering playback, keyboard seeking, the mini player, lights-down open and close, the credit roll and focus return, the pinned gallery, and reduced motion. The impeccable detector. Lighthouse on the production build: accessibility, best practices and SEO at 100, performance 99 to 100 on most runs (it swings on this machine; the song pages are the ones that dip).
+**Checked with:** `next build`, ESLint and TypeScript. Headless Chrome screenshots at 1440 px and 390 px in both color schemes. A scripted browser pass covering playback, keyboard seeking, the mini player, lights-down open and close, the credit roll and focus return, the pinned gallery, and reduced motion. The impeccable detector. Lighthouse on the production build: accessibility, best practices and SEO at 100 on every page. Performance is 99 to 100 on the catalog and every release page, though single runs on my laptop sometimes dip when the machine is busy. The studio, which renders in the browser, scores about 85.
 
 ## What I'd add next
 

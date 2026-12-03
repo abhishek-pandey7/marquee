@@ -36,7 +36,7 @@ export function Studio({ examples }: { examples: Release[] }) {
 
 function StudioSkeleton() {
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)]" aria-busy>
+    <main className="grid min-h-dvh lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)]" aria-busy>
       <div className="flex flex-col gap-6 px-4 pt-24 md:px-8">
         {[40, 70, 70, 120, 70].map((h, i) => (
           <div key={i} className="animate-pulse rounded-[2px] bg-raised" style={{ height: h }} />
@@ -45,7 +45,7 @@ function StudioSkeleton() {
       <div className="hidden p-6 lg:block">
         <div className="h-full animate-pulse rounded-[2px] bg-raised" />
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -311,7 +311,7 @@ function Builder({ examples }: { examples: Release[] }) {
         </div>
       </header>
 
-      <div className="grid flex-1 lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)]">
+      <main className="grid flex-1 lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)]">
         {/* ---------- form ---------- */}
         <div ref={formRef} className={`flex min-w-0 flex-col lg:border-r lg:border-line ${tab === "edit" ? "" : "hidden lg:flex"}`}>
           <div className="flex-1 px-4 pt-8 md:px-8">
@@ -530,7 +530,7 @@ function Builder({ examples }: { examples: Release[] }) {
         >
           <PreviewPane release={preview} palette={art.palette} />
         </aside>
-      </div>
+      </main>
     </div>
   );
 }
