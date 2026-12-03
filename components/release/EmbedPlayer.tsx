@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight, Lightbulb, Play } from "@phosphor-icons/react/ssr";
+import { ArrowUpRight, Lightbulb, Play, X } from "@phosphor-icons/react/ssr";
 import type { Embed } from "@/lib/embeds";
 import { Art } from "./Art";
 
@@ -37,10 +37,19 @@ export function ScreenPlayer({
   children?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const playRef = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [lit, setLit] = useState(true);
 
-  // Lights come back up when the screen leaves view or on Escape.
+  const close = () => {
+    restoreFocus.current = true;
+    setPlaying(false);
+    setLit(true);
+  };
+
+  // Scrolling the screen out of view only brings the lights up; the film keeps playing.
   useEffect(() => {
     if (!playing) return;
     const el = ref.current;
@@ -48,12 +57,36 @@ export function ScreenPlayer({
       if (entry.intersectionRatio < 0.4) setLit(true);
     }, { threshold: [0, 0.4, 1] });
     if (el) io.observe(el);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setLit(true);
+    return () => io.disconnect();
+  }, [playing]);
+
+  // With the lights down the screen behaves like a lightbox: a click anywhere
+  // outside it, or Escape, closes the player. That first click only closes;
+  // it doesn't also press whatever sits in the dark underneath.
+  useEffect(() => {
+    if (!playing || lit) return;
+    const onClick = (e: MouseEvent) => {
+      if (boxRef.current?.contains(e.target as Node)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("click", onClick, true);
     window.addEventListener("keydown", onKey);
     return () => {
-      io.disconnect();
+      document.removeEventListener("click", onClick, true);
       window.removeEventListener("keydown", onKey);
     };
+  }, [playing, lit]);
+
+  useEffect(() => {
+    if (!playing && restoreFocus.current) {
+      restoreFocus.current = false;
+      playRef.current?.focus({ preventScroll: true });
+    }
   }, [playing]);
 
   useEffect(() => {
@@ -83,7 +116,7 @@ export function ScreenPlayer({
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div ref={boxRef} className="flex flex-col gap-3">
       <div ref={ref} className="relative z-10 aspect-video w-full overflow-hidden bg-black shadow-[0_30px_80px_-30px_rgb(0_0_0/0.7)]">
         {playing ? (
           <iframe
@@ -95,6 +128,7 @@ export function ScreenPlayer({
           />
         ) : (
           <button
+            ref={playRef}
             type="button"
             onClick={() => {
               setPlaying(true);
@@ -123,15 +157,25 @@ export function ScreenPlayer({
       </div>
       {playing ? (
         <div className="flex items-center justify-between gap-4 text-sm text-muted">
-          <span>Press Esc or scroll away to bring the lights up.</span>
-          <button
-            type="button"
-            onClick={() => setLit((v) => !v)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-[2px] px-2.5 font-semibold text-ink hover:bg-raised"
-          >
-            <Lightbulb size={16} weight={lit ? "fill" : "regular"} aria-hidden />
-            {lit ? "Lights down" : "Lights up"}
-          </button>
+          <span>{lit ? "Lights are up. The film keeps playing." : "Click outside the screen or press Esc to close."}</span>
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setLit((v) => !v)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-[2px] px-2.5 font-semibold text-ink hover:bg-raised"
+            >
+              <Lightbulb size={16} weight={lit ? "fill" : "regular"} aria-hidden />
+              {lit ? "Lights down" : "Lights up"}
+            </button>
+            <button
+              type="button"
+              onClick={close}
+              className="inline-flex h-9 items-center gap-1.5 rounded-[2px] px-2.5 font-semibold text-ink hover:bg-raised"
+            >
+              <X size={16} weight="bold" aria-hidden />
+              Close
+            </button>
+          </div>
         </div>
       ) : null}
     </div>
