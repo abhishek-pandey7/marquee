@@ -12,6 +12,7 @@ import { InlineEmbed, ScreenPlayer } from "./EmbedPlayer";
 import { PlatformMark } from "./PlatformMark";
 import { ReleaseStatus } from "./ReleaseStatus";
 import { ShareButton } from "./ShareButton";
+import { Stills } from "./Stills";
 import { UpcomingGate } from "./UpcomingGate";
 
 type Props = {
@@ -300,18 +301,7 @@ function About({ release }: { release: Release }) {
 
       {release.stills?.length ? (
         <div className="mt-16">
-          <ul
-            className="strip flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 md:gap-4 md:px-8"
-            tabIndex={0}
-            aria-label={`Stills from ${release.title}`}
-          >
-            {release.stills.map((s) => (
-              <li key={s.src} className="relative aspect-video w-[85vw] shrink-0 snap-center md:w-[min(62vw,56rem)]">
-                <Art src={s.src} alt={s.alt} fill sizes="(min-width: 768px) 62vw, 85vw" className="rounded-[2px] object-cover" />
-              </li>
-            ))}
-            <li className="w-px shrink-0" aria-hidden />
-          </ul>
+          <Stills stills={release.stills} title={release.title} />
         </div>
       ) : null}
 
