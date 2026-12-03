@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "@/lib/site";
 
 const sofia = Sofia_Sans({
   variable: "--font-sofia",
@@ -13,10 +14,6 @@ const sofiaXC = Sofia_Sans_Extra_Condensed({
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
-
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : `http://localhost:${process.env.PORT ?? 3000}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
