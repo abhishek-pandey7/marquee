@@ -32,10 +32,8 @@ export function useReleaseClock(releaseDate: string) {
 export function ReleaseStatus({ releaseDate }: { releaseDate: string }) {
   const clock = useReleaseClock(releaseDate);
   const date = formatDate(releaseDate);
-  if (!clock.known) return <span>{date}</span>;
-  if (clock.upcoming) return <span>Premieres {date}</span>;
-  if (clock.fresh) return <span>Out now</span>;
-  return <span>Released {date}</span>;
+  const text = !clock.known ? date : clock.upcoming ? `Premieres ${date}` : clock.fresh ? "Out now" : `Released ${date}`;
+  return <span className="whitespace-nowrap">{text}</span>;
 }
 
 export function Countdown({ releaseDate, presaveUrl, type }: { releaseDate: string; presaveUrl?: string; type: "song" | "film" }) {
