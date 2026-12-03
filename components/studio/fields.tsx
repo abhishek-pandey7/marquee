@@ -3,7 +3,7 @@
 import { useId, type ComponentProps, type ReactNode } from "react";
 
 export const inputClass =
-  "w-full rounded-[2px] border border-line bg-surface px-3 text-base text-ink placeholder:text-muted/70 transition-colors duration-150 hover:border-muted/60 focus:border-accent focus:outline-none aria-[invalid=true]:border-danger";
+  "w-full rounded-[2px] border border-line bg-surface px-3 text-base text-ink placeholder:text-muted transition-colors duration-150 hover:border-muted/60 focus:border-accent focus:outline-none aria-[invalid=true]:border-danger";
 
 export function Section({ title, hint, children, id }: { title: string; hint?: string; children: ReactNode; id?: string }) {
   return (

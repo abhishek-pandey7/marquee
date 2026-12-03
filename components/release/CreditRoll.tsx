@@ -20,12 +20,13 @@ export function CreditRoll({
   closing?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [paused, setPaused] = useState(false);
   const [run, setRun] = useState(0);
 
   const lines = credits.reduce((n, c) => n + 2 + c.names.length, 6);
-  const duration = Math.max(22, Math.round(lines * 1.15));
+  const duration = Math.max(20, Math.round(lines * 0.95));
 
   useEffect(() => {
     const dialog = ref.current;
@@ -37,6 +38,7 @@ export function CreditRoll({
   return (
     <>
       <button
+        ref={trigger}
         type="button"
         onClick={() => {
           setPaused(false);
@@ -52,7 +54,11 @@ export function CreditRoll({
         ref={ref}
         className="credit-roll"
         aria-label={`End credits for ${title}`}
-        onClose={() => setOpen(false)}
+        onClose={() => {
+          setOpen(false);
+          // Safari doesn't focus buttons on click, so the dialog has nothing to hand focus back to.
+          trigger.current?.focus();
+        }}
         onClick={(e) => {
           if (e.target === e.currentTarget) setOpen(false);
         }}
